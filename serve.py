@@ -110,7 +110,7 @@ async def browse(server: str, file_path: str):
 
 
 @app.get("/search/{query}")
-async def search(query: str, skip: int = 0, limit: int = 100):
+async def search(query: str, skip: int = 0, limit: int = 500):
     cursor = conn.execute("""
         SELECT COUNT(*) FROM files_fts
         WHERE files_fts MATCH ?
