@@ -67,7 +67,7 @@ async def index():
                     status.textContent = '';
                     return;
                 }
-                const res = await fetch(`/search/${encodeURIComponent(q)}`);
+                const res = await fetch(`/search/${encodeURIComponent(q + '*')}`);
                 const data = await res.json();
                 lastTotal = data.total;
                 lastLimit = data.results.length;
